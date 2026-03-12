@@ -93,12 +93,18 @@ If you set `API_V1_STR=/api/v1`, adjust the paths accordingly (`/api/v1/measure`
 ```json
 {
   "measurements": {
-    "chest_circumference": 96.12,
-    "waist_circumference": 82.77,
-    "hip_circumference": 96.68,
-    "biceps_circumference": 27.17,
-    "thigh_circumference": 48.79,
-    "calf_circumference": 35.08
+    "neck": 38.42,
+    "full_chest_horizontal": 96.12,
+    "full_stomach_horizontal": 88.50,
+    "waist_width": 82.77,
+    "hips_seat_width": 96.68,
+    "biceps": 27.17,
+    "thigh_width": 48.79,
+    "calf_width": 35.08,
+    "full_sleeve": 60.10,
+    "full_shoulder_width": 44.80,
+    "full_crotch_vertical": 68.35,
+    "out_seam_length": 105.20
   }
 }
 ```

@@ -1,0 +1,2 @@
+[console_scripts]
+romp-api = romp_pipeline.api.main:run_server
