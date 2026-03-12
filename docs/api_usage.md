@@ -64,16 +64,50 @@ print(resp.json())
 ---
 
 ## Responses
+
+Single-image response:
 ```json
 {
   "measurements": {
-    "chest_circumference": 96.12,
-    "waist_circumference": 82.77,
-    "hip_circumference": 96.68
+    "neck": 38.42,
+    "full_chest_horizontal": 96.12,
+    "full_stomach_horizontal": 88.50,
+    "waist_width": 82.77,
+    "hips_seat_width": 96.68,
+    "wrist_width_cuff": 16.30,
+    "biceps": 27.17,
+    "forearms": 25.20,
+    "thigh_width": 48.79,
+    "calf_width": 35.08,
+    "leg_opening_leg_bottom": 22.50,
+    "knee_width": 37.40,
+    "front_suit_coat_blazer_length": 72.55,
+    "full_sleeve": 60.10,
+    "full_shoulder_width": 44.80,
+    "full_crotch_vertical": 68.35,
+    "out_seam_length": 105.20
   }
 }
 ```
 Values are expressed in centimeters and normalized to `target_height_cm`.
+
+### Batch endpoint
+```bash
+curl -X POST "http://localhost:8000/measure/batch" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "items": [
+      {"image_url": "https://example.com/person1.jpg", "target_height_cm": 176},
+      {"image_url": "https://example.com/person2.jpg", "target_height_cm": 165}
+    ]
+  }'
+```
+
+### API Info
+```bash
+curl http://localhost:8000/info
+```
+Returns the full list of available measurements with types and descriptions.
 
 ### Common errors
 | Status | Reason                             |
@@ -95,11 +129,14 @@ curl http://localhost:8000/health/ready
 ```
 Use `/health/ready` for readiness checks in Kubernetes; it returns 503 if ROMP cannot be executed.
 
+The `/health` endpoint now also returns `uptime_seconds`.
+
 ---
 
-## Interactive docs
-- Swagger UI: `http://localhost:8000/docs`
-- ReDoc: `http://localhost:8000/redoc`
+## Interactive docs & landing page
+- **Landing page:** `http://localhost:8000/` – interactive UI with built-in "Try it" form
+- **Swagger UI:** `http://localhost:8000/docs`
+- **ReDoc:** `http://localhost:8000/redoc`
 
 Both reflect the Pydantic schemas under `api/models/schemas.py`.
 

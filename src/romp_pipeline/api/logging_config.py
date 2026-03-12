@@ -1,28 +1,25 @@
+import json
 import logging
 import sys
-import json
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Any, Dict
 
 from romp_pipeline.api.config import settings
 
-# Filter for correlation ID (will be injected by middleware)
+
 class CorrelationIdFilter(logging.Filter):
     def filter(self, record):
-        if not hasattr(record, 'correlation_id'):
-            record.correlation_id = '-'
+        if not hasattr(record, "correlation_id"):
+            record.correlation_id = "-"
         return True
 
+
 class JSONFormatter(logging.Formatter):
-    """
-    Formatter that outputs JSON strings after parsing the LogRecord.
-    """
-    def __init__(self, fmt=None, datefmt=None, style='%', validate=True):
-        super().__init__(fmt, datefmt, style, validate)
+    """Formatter that outputs JSON strings after parsing the LogRecord."""
 
     def format(self, record: logging.LogRecord) -> str:
         log_record: Dict[str, Any] = {
-            "timestamp": datetime.utcnow().isoformat(),
+            "timestamp": datetime.now(timezone.utc).isoformat(),
             "level": record.levelname,
             "message": record.getMessage(),
             "module": record.module,
@@ -30,10 +27,10 @@ class JSONFormatter(logging.Formatter):
             "line": record.lineno,
             "correlation_id": getattr(record, "correlation_id", "-"),
         }
-        
+
         if record.exc_info:
             log_record["exception"] = self.formatException(record.exc_info)
-            
+
         return json.dumps(log_record)
 
 def setup_logging():
